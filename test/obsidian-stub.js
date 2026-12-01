@@ -2,6 +2,13 @@
 (function () {
   /* ---------------- Obsidian 的 DOM 扩展 ---------------- */
   const proto = Element.prototype;
+  // 与 Obsidian 1.x 一致：只接受 CSS 自定义属性（--name）
+  proto.setCssProps = function (props) {
+    for (const key in props) this.style.setProperty(key, props[key]);
+  };
+  proto.setCssStyles = function (props) {
+    this.setCssProps(props);
+  };
   proto.empty = function () {
     while (this.firstChild) this.removeChild(this.firstChild);
     return this;

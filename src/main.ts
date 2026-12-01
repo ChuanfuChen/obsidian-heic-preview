@@ -9,6 +9,7 @@ import {
 } from "obsidian";
 import { convertHeicToPng, decodeHeic, rawToBlob } from "./decode";
 import { DiskCache, DiskMeta, MemoryCache, hashString } from "./cache";
+import { setCss } from "./dom";
 import { HeicImageView, VIEW_TYPE_HEIC } from "./view";
 import { DEFAULT_SETTINGS, HeicSettings, ImageResolver, ResolvedImage } from "./types";
 
@@ -407,8 +408,10 @@ export default class HeicPreviewPlugin extends Plugin implements ImageResolver {
       if (width) img.setAttribute("width", String(width));
       if (height) img.setAttribute("height", String(height));
       if (width || height) {
-        img.style.width = width ? `${width}px` : "";
-        img.style.height = height ? `${height}px` : "";
+        setCss(img, {
+          "--heic-embed-w": width ? `${width}px` : "auto",
+          "--heic-embed-h": height ? `${height}px` : "auto",
+        });
       }
     } catch (error) {
       this.renderError(img, error);

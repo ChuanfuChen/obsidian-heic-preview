@@ -28,9 +28,13 @@
 }
 
 .heic-image-target {
+  --heic-tx: 0px;
+  --heic-ty: 0px;
+  --heic-scale: 1;
   position: absolute;
   top: 0;
   left: 0;
+  transform: translate3d(var(--heic-tx), var(--heic-ty), 0) scale(var(--heic-scale));
   transform-origin: 0 0;
   max-width: none;
   max-height: none;
@@ -124,8 +128,9 @@
 /* ============ 笔记内嵌 ============ */
 
 .heic-embed-image {
+  width: var(--heic-embed-w, auto);
+  height: var(--heic-embed-h, auto);
   max-width: 100%;
-  height: auto;
   border-radius: var(--radius-s);
   cursor: pointer;
 }

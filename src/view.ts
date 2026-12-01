@@ -1,5 +1,6 @@
 import { FileView, TFile, WorkspaceLeaf } from "obsidian";
 import type { ImageResolver, ResolvedImage } from "./types";
+import { setCss } from "./dom";
 
 export const VIEW_TYPE_HEIC = "heic-image-view";
 
@@ -173,7 +174,7 @@ export class HeicImageView extends FileView {
     this.dragging = null;
     this.img.removeAttribute("src");
     this.img.removeClass("is-loaded");
-    this.img.style.transform = "";
+    setCss(this.img, { "--heic-tx": "0px", "--heic-ty": "0px", "--heic-scale": "1" });
     this.loader.show();
     this.errorEl.hide();
     this.badge.hide();
@@ -183,7 +184,11 @@ export class HeicImageView extends FileView {
 
   private applyTransform(animate = false): void {
     this.img.toggleClass("is-animated", animate);
-    this.img.style.transform = `translate3d(${this.tx}px, ${this.ty}px, 0) scale(${this.scale})`;
+    setCss(this.img, {
+      "--heic-tx": `${this.tx}px`,
+      "--heic-ty": `${this.ty}px`,
+      "--heic-scale": String(this.scale),
+    });
   }
 
   private get stageSize(): { width: number; height: number } {

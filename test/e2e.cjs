@@ -156,7 +156,8 @@ function b64(file) {
       hasImg: !!img,
       loaded: img ? img.classList.contains("is-loaded") : false,
       natural: img ? [img.naturalWidth, img.naturalHeight] : null,
-      transform: img ? img.style.transform : null,
+      transform: img ? getComputedStyle(img).transform : null,
+      zoom: img ? Number(img.style.getPropertyValue("--heic-scale")) : null,
       stage: stage ? [stage.clientWidth, stage.clientHeight] : null,
       badge: view.contentEl.querySelector(".heic-image-badge")?.textContent,
       error: view.contentEl.querySelector(".heic-image-error")?.textContent ?? null,
@@ -172,7 +173,8 @@ function b64(file) {
     const stage = view.contentEl.querySelector(".heic-image-stage");
     const img = view.contentEl.querySelector("img");
     const rect = stage.getBoundingClientRect();
-    const before = img.style.transform;
+    const readScale = (el) => Number(el.style.getPropertyValue("--heic-scale"));
+    const before = readScale(img);
     stage.dispatchEvent(
       new WheelEvent("wheel", {
         deltaY: -240,
@@ -182,17 +184,16 @@ function b64(file) {
         cancelable: true,
       })
     );
-    const after = img.style.transform;
-    const scaleOf = (t) => Number(/scale\(([^)]+)\)/.exec(t)?.[1] ?? 1);
+    const after = readScale(img);
 
     stage.dispatchEvent(new MouseEvent("dblclick", { clientX: rect.left + 300, clientY: rect.top + 200, bubbles: true }));
-    const afterDbl = img.style.transform;
+    const afterDbl = readScale(img);
     return {
-      beforeScale: scaleOf(before),
-      afterScale: scaleOf(after),
-      afterDblScale: scaleOf(afterDbl),
-      zoomedIn: scaleOf(after) > scaleOf(before),
-      backToFit: Math.abs(scaleOf(afterDbl) - 0.8) < 0.02,
+      beforeScale: before,
+      afterScale: after,
+      afterDblScale: afterDbl,
+      zoomedIn: after > before,
+      backToFit: Math.abs(afterDbl - 0.8) < 0.02,
     };
   });
   console.log("④ 交互：", JSON.stringify(interact));
