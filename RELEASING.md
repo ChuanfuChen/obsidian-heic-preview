@@ -107,14 +107,30 @@ CI 会构建、校验 tag 与 manifest 是否一致，并自动创建 Release �
 | 规则 | 本仓库状态 |
 | --- | --- |
 | `id` 全局唯一，且不能包含 `obsidian` | `heic-image-preview` ✅ |
-| `description` ≤ 250 字符、以句号结尾、无 emoji、动词开头 | 已改为英文短句 ✅ |
+| `description` ≤ 250 字符、以句号结尾、无 emoji、动词开头、**不得出现 "Obsidian" 这个词** | 已改为 `Preview HEIC and HEIF images directly in your vault, ...` ✅ |
 | 使用 Node/Electron API 必须 `isDesktopOnly: true` | ✅ |
 | 命令 ID 里不要重复插件 ID（Obsidian 会自动加前缀） | `convert-heic-to-png` / `clear-heic-cache` ✅ |
 | 不接受捐赠就别写 `fundingUrl` | 未写 ✅ |
 | 不能用 `innerHTML` 拼动态内容 / `eval` / 运行时拉远程代码 | ✅ |
 | 避免 `console.log` 噪音 | 源码无 console 调用 ✅ |
 | 必须正确卸载（事件、DOM、定时器） | ✅ |
+| `LICENSE` 必须是**可被识别**的标准许可证全文 | MIT 全文，第三方声明已拆到 `THIRD-PARTY-NOTICES.md` ✅ |
+| CSS 不要用 `!important` | 已改用 `.workspace-leaf-content .heic-image-view` 提权 ✅ |
 | 官方 lint 0 error | ✅（剩 1 个 warning：未采用 1.13 声明式设置 API） |
+
+---
+
+## 6.5 审核面板各条目的含义（2026-12 实测）
+
+第一次提交（1.0.0，commit 90d67aa）的面板结果：
+
+| 条目 | 级别 | 含义 | 处理 |
+| --- | --- | --- | --- |
+| description 含 "Obsidian" | **Error（阻断）** | 目录本身就在 Obsidian 里，描述里再写一遍是冗余 | 改成 "in your vault" |
+| 仓库没有可识别的许可证 | Warning | GitHub 的 licensee 认不出 `LICENSE`——当时文件末尾粘了 THIRD-PARTY NOTICE，破坏了 MIT 模板匹配 | `LICENSE` 只留纯 MIT 全文，第三方声明拆成 `THIRD-PARTY-NOTICES.md` |
+| CSS 用了 `!important` | Warning | 官方要求用更高优先级选择器或 CSS 变量替代 | 改为 `.workspace-leaf-content .heic-image-view { padding: 0 }` |
+| 缺少 GitHub artifact attestations | Recommendation | 建议用 Actions 构建并附溯源证明，便于用户校验产物来源 | 非阻断；要消掉得由 CI 构建并发版 |
+| Vault Read / Vault Write | Pass | 行为审计通过 | 无需处理 |
 
 ---
 

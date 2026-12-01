@@ -116,4 +116,4 @@ npm test
 
 插件代码为 [MIT](LICENSE)。
 
-`main.js` 内打包了 **libheif-js**（libheif 的 WebAssembly 构建），遵循 **LGPL-3.0**。再分发时请保留声明，并按 LGPL 要求提供对应 libheif 源码的获取方式。
+`main.js` 内打包了 **libheif-js**（libheif 的 WebAssembly 构建），遵循 **LGPL-3.0**。再分发条款、打包的版本号以及如何获取对应源码，见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。

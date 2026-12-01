@@ -1,6 +1,6 @@
 # HEIC Image Preview
 
-**English** · [简体中文](README.zh-CN.md) 
+**English** · [简体中文](README.zh-CN.md)
 
 Preview `.heic` and `.heif` images in Obsidian as if they were PNGs — click to open, zoom, pan, and embed them in your notes.
 
@@ -116,4 +116,4 @@ npm test
 
 Plugin code is [MIT](LICENSE).
 
-`main.js` bundles **libheif-js**, a WebAssembly build of libheif, licensed under **LGPL-3.0**. If you redistribute this plugin, keep the notices and provide access to the corresponding libheif source as the LGPL requires.
+`main.js` bundles **libheif-js**, a WebAssembly build of libheif, licensed under **LGPL-3.0**. Redistribution terms, the bundled version and how to obtain the corresponding source are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

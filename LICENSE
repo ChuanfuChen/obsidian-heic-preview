@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-THIRD-PARTY NOTICE
-
-main.js bundles libheif-js (https://github.com/catdad-experiments/libheif-js),
-which is a WebAssembly build of libheif (https://github.com/strukturag/libheif),
-licensed under the GNU Lesser General Public License v3.0 (LGPL-3.0).
-
-If you redistribute this plugin, you must comply with LGPL-3.0: keep the
-notice, state the libheif version used, and provide a way to obtain the
-corresponding source (or relink) as required by the license.

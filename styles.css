@@ -5,8 +5,12 @@
   width: 100%;
   height: 100%;
   min-height: 0;
-  padding: 0 !important;
   overflow: hidden;
+}
+
+/* 抵消 Obsidian 给 .view-content 的默认内边距：靠更高的选择器优先级实现 */
+.workspace-leaf-content .heic-image-view {
+  padding: 0;
 }
 
 .heic-image-stage {
