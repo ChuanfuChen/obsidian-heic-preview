@@ -1,5 +1,7 @@
 # HEIC Image Preview
 
+![heic-preview-cover](heic-preview-cover.png)
+
 [English](README.md) · **简体中文**
 
 让 `.heic` / `.heif` 在 Obsidian 里像 `.png` 一样用：点开就能看、能缩放、能嵌进笔记。

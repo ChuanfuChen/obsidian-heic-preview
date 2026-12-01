@@ -1,5 +1,7 @@
 # HEIC Image Preview
 
+![heic-preview-cover](heic-preview-cover.png)
+
 **English** · [简体中文](README.zh-CN.md)
 
 Preview `.heic` and `.heif` images in Obsidian as if they were PNGs — click to open, zoom, pan, and embed them in your notes.
