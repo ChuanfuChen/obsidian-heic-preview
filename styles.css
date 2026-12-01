@@ -1,0 +1,159 @@
+/* ============ 预览视图 ============ */
+
+.heic-image-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.heic-image-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  outline: none;
+  cursor: default;
+  background: var(--background-primary);
+  touch-action: none;
+}
+
+.heic-image-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.heic-image-target {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  max-width: none;
+  max-height: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+  will-change: transform;
+}
+
+.heic-image-target.is-loaded {
+  opacity: 1;
+}
+
+.heic-image-target.is-animated {
+  transition: transform 160ms ease, opacity 120ms ease;
+}
+
+/* 加载态 */
+.heic-image-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  pointer-events: none;
+}
+
+.heic-spinner {
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--background-modifier-border);
+  border-top-color: var(--text-accent);
+  border-radius: 50%;
+  animation: heic-spin 0.8s linear infinite;
+}
+
+@keyframes heic-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 错误态 */
+.heic-image-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.heic-error-title {
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+}
+
+.heic-error-detail {
+  font-size: var(--font-ui-smaller);
+  max-width: 62ch;
+  word-break: break-word;
+  opacity: 0.75;
+}
+
+/* 角标 */
+.heic-image-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: var(--radius-s);
+  background: var(--background-secondary-alt, rgba(0, 0, 0, 0.55));
+  border: 1px solid var(--background-modifier-border, rgba(255, 255, 255, 0.12));
+  color: var(--text-muted, #b0b0b0);
+  backdrop-filter: blur(6px);
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* ============ 笔记内嵌 ============ */
+
+.heic-embed-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.heic-embed-container {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.heic-embed-placeholder {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-s);
+  background: var(--background-secondary, rgba(255, 255, 255, 0.06));
+  color: var(--text-muted, #b0b0b0);
+  font-size: var(--font-ui-smaller);
+}
+
+.heic-embed-error {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--background-modifier-error, #c94f4f);
+  color: var(--text-error, #ff6b6b);
+  font-size: var(--font-ui-smaller);
+}
+
+.heic-embed-error-detail {
+  opacity: 0.8;
+  word-break: break-word;
+}

@@ -1,0 +1,10 @@
+{
+  "id": "heic-image-preview",
+  "name": "HEIC Image Preview",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Preview HEIC and HEIF images directly in Obsidian, with zoom, pan, note embeds, and one-click PNG conversion.",
+  "author": "ChuanfuChen",
+  "authorUrl": "https://github.com/ChuanfuChen",
+  "isDesktopOnly": true
+}
