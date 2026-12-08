@@ -1,0 +1,10 @@
+{
+  "id": "heic-preview",
+  "name": "HEIC Preview",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Preview HEIC and HEIF images directly in your vault, with zoom, pan, note embeds, and one-click PNG conversion.",
+  "author": "ChuanfuChen",
+  "authorUrl": "https://github.com/ChuanfuChen",
+  "isDesktopOnly": true
+}

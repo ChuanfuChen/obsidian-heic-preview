@@ -1,0 +1,43 @@
+{
+  "name": "obsidian-heic-preview",
+  "version": "1.0.0",
+  "description": "Preview HEIC and HEIF images directly in your vault, with zoom, pan, note embeds, and one-click PNG conversion.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs --prod",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "node esbuild.config.mjs --prod && node test/e2e.cjs"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "heic",
+    "heif",
+    "libheif",
+    "image-preview"
+  ],
+  "author": "ChuanfuChen",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChuanfuChen/obsidian-heic-preview.git"
+  },
+  "homepage": "https://github.com/ChuanfuChen/obsidian-heic-preview#readme",
+  "bugs": {
+    "url": "https://github.com/ChuanfuChen/obsidian-heic-preview/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.19.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "obsidian": "^1.14.4",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "dependencies": {
+    "libheif-js": "^1.23.5"
+  }
+}

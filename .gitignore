@@ -1,0 +1,11 @@
+node_modules/
+dist/
+main.js
+cache/
+*.zip
+
+# 本地测试产物
+test/shot-view.png
+test/fixtures/real1.heic
+
+.DS_Store
